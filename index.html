@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>リフォームAI | LP</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Bebas+Neue&display=swap');
+
+    :root{
+      --bg:#ffffff;
+      --ink:#111111;
+      --muted:#666;
+      --line:rgba(0,0,0,.12);
+      --panel:#f3f0e6;
+      --card:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+      --radius2:26px;
+      --max:1120px;
+      --cta:#6b603a;
+      --vs:#1f4f82;
+      --good:#f0a63a;
+      --bad:#e44d4d;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.7;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .section{padding:74px 0}
+    .panel{background:var(--panel)}
+
+    header{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(8px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      height:64px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      font-weight:900;font-size:22px;letter-spacing:-0.02em;white-space:nowrap;
+    }
+    .brandLogo{height:36px;width:auto}
+    .brandName{display:flex;align-items:baseline;gap:8px}
+    .brandMain{font-weight:900;font-size:18px;letter-spacing:-0.02em}
+    .brandSub{
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      transform: translateY(2px);
+    }
+
+    .navlinks{display:flex;gap:18px;align-items:center;color:#111;font-size:14px}
+    .navlinks a{padding:8px 6px;border-radius:10px;opacity:.9}
+    .navlinks a:hover{background:rgba(0,0,0,.04);opacity:1}
+    .navright{display:flex;gap:12px;align-items:center;white-space:nowrap}
+    .textlink{font-size:14px;color:#111;opacity:.9}
+    .textlink:hover{opacity:1;text-decoration:underline}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 18px;border-radius:999px;border:1px solid rgba(0,0,0,.12);
+      background:#fff;font-weight:800;font-size:14px;cursor:pointer;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{box-shadow:var(--shadow)}
+    .btn:active{transform:translateY(1px)}
+    .btn.cta{
+      background: var(--cta);
+      color:#fff;
+      border-color: transparent;
+      padding: 14px 22px;
+      font-size: 15px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .btn.cta:hover{box-shadow: 0 16px 34px rgba(0,0,0,.22);transform: translateY(-1px)}
+    .btn.cta:active{transform: translateY(0px)}
+    .btn.cta .arrow{display:inline-flex;align-items:center;justify-content:center;opacity:.95;transition:transform .18s ease, opacity .18s ease}
+    .btn.cta:hover .arrow{transform: translateX(3px) translateY(-1px);opacity:1}
+    .btn.cta svg{display:block}
+
+    .hamburger{display:none}
+    .mobileMenu{display:none;border-top:1px solid var(--line);background:#fff}
+    .mobileMenu.open{display:block}
+    .mobileMenu a{display:block;padding:14px 20px;border-bottom:1px solid rgba(0,0,0,.06);font-weight:700}
+
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border:1px solid rgba(0,0,0,.18);
+      border-radius:999px;background:#fff;font-size:13px;color:#222;
+    }
+    .kicker .tag{background:#111;color:#fff;font-weight:700;padding:6px 10px;border-radius:999px;font-size:12px}
+    .hero{padding:64px 0 52px}
+    .hero .wrap{text-align:center;max-width:980px}
+    .h1{
+      font-size:clamp(28px,3.6vw,48px);
+      line-height:1.12;letter-spacing:-0.02em;margin:22px 0 14px;font-weight:900;
+    }
+    .lead{color:#222;font-size:16px;margin:0 0 26px}
+    .ctaRow{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .note{font-size:12px;color:var(--muted)}
+
+    .videoBox{
+      margin:38px auto 0;
+      max-width: var(--max);
+      border:2px solid rgba(0,0,0,.45);
+      border-radius: 12px;
+      background:#fff;
+      overflow:hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    }
+    .videoBox .ratio{aspect-ratio: 16 / 9;width:100%;background:#000}
+    .videoBox iframe{width:100%;height:100%;border:0;display:block}
+
+    .sectionTitle{text-align:center;margin-bottom:26px}
+    .sectionTitle h2{margin:0;font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.02em;font-weight:900}
+    .sectionTitle p{margin:10px auto 0;max-width:720px;color:var(--muted);font-size:14px}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+    .card{
+      background:var(--card);
+      border:1.5px solid rgba(0,0,0,.68);
+      border-radius:14px;
+      padding:22px 22px 20px;
+      min-height:280px;
+      transition: transform .18s ease, box-shadow .22s ease;
+      will-change: transform;
+    }
+    .iconbox{height:130px;display:grid;place-items:center;margin-bottom:10px}
+    .iconbox img{width:180px;height:auto}
+    .card h3{
+      margin:6px 0 16px;
+      font-size:24px;
+      font-weight:900;
+      text-align:center;
+      line-height:1.38;
+      letter-spacing:-0.01em;
+    }
+    .divider{
+      height:1px;
+      background:rgba(0,0,0,.32);
+      margin:14px 0 16px;
+    }
+    .card p{margin:0;color:#222;font-size:13px}
+
+    .logosWrap{margin-top:28px;display:flex;justify-content:center}
+    .logosFrame{
+      width:min(980px,100%);
+      border:1px solid rgba(0,0,0,.18);
+      border-radius:14px;background:#fff;overflow:hidden;
+      box-shadow:0 8px 22px rgba(0,0,0,.05);
+    }
+    .logosMarquee{
+      display:flex;gap:16px;padding:18px;align-items:center;
+      animation:scroll 34s linear infinite;will-change:transform;
+    }
+    .logosFrame:hover .logosMarquee{animation-play-state:paused}
+    .logo{
+      flex:0 0 auto;width:150px;height:56px;border:1px solid rgba(0,0,0,.14);
+      border-radius:12px;display:grid;place-items:center;color:#222;
+      font-weight:800;font-size:13px;background:#fafafa;
+    }
+    @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .logosHint{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+
+    .compareGrid{
+      margin-top:28px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .compareColTitle{text-align:center;font-weight:900;font-size:26px;margin-bottom:14px}
+    .compareCard{
+      background:#fff;border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(0,0,0,.10);
+      padding:22px 22px;
+      min-height:420px;
+    }
+    .pillTitle{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+    .mark{
+      width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+      font-weight:900;font-size:14px;color:#fff;flex:0 0 auto;margin-top:2px;
+    }
+    .mark.good{background:var(--good)}
+    .mark.bad{background:var(--bad)}
+    .compareCard h4{margin:0;font-size:18px;font-weight:900}
+    .sublead{color:var(--muted);font-size:14px;margin-top:6px}
+    .bullets{margin:14px 0 0;padding:0 0 0 18px;color:#222;font-size:14px}
+    .bullets li{margin:10px 0}
+    .bullets small{color:var(--muted);display:block;margin-top:4px}
+
+    .vsBadge{
+      width: 150px;height: 150px;border-radius: 999px;
+      background:#1f4f82;color:#fff;display:grid;place-items:center;
+      box-shadow: 0 24px 48px rgba(0,0,0,.35);
+      position: relative;
+    }
+    .vsBadge span{
+      font-family:'Bebas Neue',system-ui,sans-serif;
+      font-size:78px;
+      letter-spacing:.18em;
+      text-indent:.18em;
+      font-weight:900;
+    }
+
+    .card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0,0,0,.10);
+    }
+
+
+    /* ===== Compare layout fix ===== */
+    .compareGrid > div{display:flex;flex-direction:column;}
+    .compareCard{flex:1;}
+
+/* ===== Pricing ===== */
+    .pricingGrid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:18px;
+      margin-top:26px;
+    }
+    .priceCard{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.12);
+      border-radius:18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+      padding:18px 18px 16px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      min-height: 360px;
+    }
+    .priceCard.recommend{
+      border-color: rgba(31,79,130,.35);
+      box-shadow: 0 16px 34px rgba(31,79,130,.16);
+    }
+    .priceCard .badge{
+      position:absolute;
+      top:-10px;
+      right:-10px;
+      background:#1f4f82;
+      color:#fff;
+      font-weight:900;
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      box-shadow:0 6px 16px rgba(0,0,0,.18);
+    }
+    .priceHead{margin-top:6px}
+    .planName{font-weight:900;font-size:18px;letter-spacing:-0.01em}
+    .planCatch{color:#444;font-size:13px;margin-top:4px;font-weight:700}
+    .planPrice{margin:16px 0 10px}
+    .planPrice .yen{font-weight:900;font-size:34px;letter-spacing:-0.02em;line-height:1.05}
+    .planPrice .unit{font-size:14px;font-weight:900;margin-left:2px}
+    .planPrice .per{font-size:12px;color:#666;margin-top:6px}
+    .planList{margin:8px 0 0;padding:0 0 0 18px;color:#222;font-size:13px}
+    .planList li{margin:8px 0}
+    .planCta{margin-top:auto;padding-top:14px}
+    .planCta .btn{width:100%}
+    .pricingNote{margin-top:14px;font-size:12px;color:#666;text-align:center}
+
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+
+    @media (max-width:980px){
+      .navlinks{display:none}
+      .hamburger{display:inline-flex}
+    }
+    @media (max-width:960px){
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .card{padding:18px 16px}
+      .compareGrid{grid-template-columns:1fr}
+      .vsBadge{width:128px;height:128px;margin:12px auto}
+      .vsBadge span{font-size:72px}
+      .compareColTitle{margin-top:12px}
+      .pricingGrid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:768px){
+      .nav{height:60px}
+      .brandSub{font-size:24px}
+      .kicker{font-size:12px}
+      .kicker .tag{font-size:11px}
+      .btn.cta{width:min(360px, 92vw)}
+      .cards{grid-template-columns:1fr}
+      .card{padding:18px 16px}
+      .card h3{font-size:20px}
+      .videoBox{border-width:1px}
+      .compareGrid{grid-template-columns:1fr;gap:12px}
+      .compareColTitle{font-size:22px}
+      .vsBadge{width:120px;height:120px;margin:10px auto}
+      .vsBadge span{font-size:68px}
+      .pricingGrid{grid-template-columns:1fr}
+      /* Mobile order: Standard, Starter, Business, Trial */
+      .pricingGrid .recommend{order:1}
+      .pricingGrid article:nth-child(2){order:2}
+      .pricingGrid article:nth-child(4){order:3}
+      .pricingGrid article:nth-child(1){order:4}
+    }
+    /* 要件：スマホではロゴスライドしない（固定表示） */
+    @media (max-width:720px){
+      .logosMarquee{animation:none;flex-wrap:wrap;justify-content:center}
+      .logo{width:44%}
+    }
+  
+/* ===== FAQ ===== */
+.faq-wrap{max-width:980px;margin:0 auto;}
+.faq{display:flex;flex-direction:column;gap:14px;}
+.faq-card{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  overflow:hidden;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.faq-card.is-open{
+  box-shadow: 0 16px 34px rgba(0,0,0,.10);
+  transform: translateY(-1px);
+}
+.faq-header{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 18px;
+  cursor:pointer;
+  background:transparent;
+  border:0;
+  text-align:left;
+}
+.faq-q{
+  margin:0;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  line-height:1.45;
+}
+.faq-iconbtn{
+  flex:0 0 auto;
+  width:34px;height:34px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.14);
+  background:#fff;
+  display:grid;
+  place-items:center;
+  user-select:none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.faq-header:hover .faq-iconbtn{ box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.faq-icon{
+  width:14px;height:14px;
+  position:relative;
+  transition: transform .35s ease;
+}
+.faq-icon::before,
+.faq-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;top:50%;
+  width:14px;height:2px;
+  background:#111;
+  transform: translate(-50%,-50%);
+  border-radius:2px;
+  transition: transform .35s ease;
+}
+.faq-icon::after{ transform: translate(-50%,-50%) rotate(90deg); }
+
+.faq-body{
+  padding:0 18px;
+  color:rgba(0,0,0,.68);
+  font-size:15px;
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  transition:max-height .45s ease, opacity .35s ease, padding .35s ease;
+}
+.faq-card.is-open .faq-body{
+  padding:0 18px 18px;
+  max-height:320px;
+  opacity:1;
+}
+.faq-card.is-open .faq-icon::before{ transform: translate(-50%,-50%) rotate(45deg); }
+.faq-card.is-open .faq-icon::after{ transform: translate(-50%,-50%) rotate(-45deg); }
+
+@media (max-width:560px){
+  .faq-q{font-size:16px}
+  .faq-body{font-size:14px}
+}
+
+
+/* ===== Usecases (Before/After grid) ===== */
+.usecasesLead{
+  max-width: 980px;
+  margin: 0 auto 18px;
+  background:#fff;
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:18px;
+  padding:18px 20px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+}
+.usecasesLead p{margin:0;color:#222;font-size:14px;line-height:1.85}
+.usecasesLead strong{font-weight:900}
+
+.usecasesGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-top:18px;
+}
+.baCard{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  cursor:pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+  outline:none;
+}
+.baCard:hover,.baCard:focus-visible{transform:translateY(-2px);box-shadow: 0 16px 34px rgba(0,0,0,.10)}
+.baMedia{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ececf3}
+.baImg{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition: opacity .35s ease, transform .45s ease;
+  transform:scale(1.02);
+}
+.baAfter{opacity:0;transform:scale(1.05)}
+.baCard:hover .baBefore,
+.baCard:focus-visible .baBefore,
+.baCard.is-active .baBefore{opacity:0;transform:scale(1.05)}
+.baCard:hover .baAfter,
+.baCard:focus-visible .baAfter,
+.baCard.is-active .baAfter{opacity:1;transform:scale(1.02)}
+
+.baBadge{
+  position:absolute;left:12px;bottom:12px;
+  padding:6px 10px;border-radius:999px;
+  font-size:12px;font-weight:800;
+  color:rgba(255,255,255,.92);
+  background:rgba(0,0,0,.38);
+  backdrop-filter:blur(6px);
+  letter-spacing:.02em;
+}
+.baCard:hover .baBadge,
+.baCard:focus-visible .baBadge,
+.baCard:hover .baBadge::after,
+.baCard:focus-visible .baBadge::after,
+.baCap{padding:12px 14px 14px}
+.baTitle{font-weight:900;font-size:14px;margin:0 0 4px}
+.baDesc{font-weight:600;font-size:13px;line-height:1.7;color:rgba(0,0,0,.62)}
+
+@media (max-width:1024px){.usecasesGrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){
+  .usecasesGrid{grid-template-columns:1fr}
+}
+
+
+/* ===== Worries (minimal, conflict-free) ===== */
+.worryGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-top:22px;
+}
+.worryCard{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  padding:18px 18px 16px;
+}
+.worryHead{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:10px;
+}
+.worryTag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(31,79,130,.12);
+  color:#1f4f82;
+  font-weight:900;
+  font-size:11px;
+  line-height:1;
+  flex:0 0 auto;
+  margin-top:2px;
+}
+.worryCard h3{
+  margin:0;
+  font-size:16px;
+  font-weight:900;
+  line-height:1.35;
+  letter-spacing:-0.01em;
+}
+.worryCard p{
+  margin:0;
+  color:#222;
+  font-size:13px;
+  line-height:1.8;
+}
+
+@media (max-width:960px){
+  .worryGrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .worryGrid{grid-template-columns:1fr}
+}
+
+
+/* ===== Fix BA badge size (Before / After) ===== */
+.baBadge{
+  min-width:72px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+}
+
+</style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="SMARTAIパレットロゴ.png" alt="リフォームAI" class="brandLogo">
+        <span class="brandName">
+          <span class="brandMain">リフォーム</span><span class="brandSub">AI</span>
+        </span>
+      </div>
+
+      <nav class="navlinks" aria-label="global">
+        <a href="#product">製品</a>
+        <a href="#worries">お悩み</a>
+        <a href="#features">特長</a>
+        <a href="#usecases">活用シーン</a>
+        <a href="#results">導入実績</a>
+        <a href="#compare">選ばれる理由</a>
+        <a href="#pricing">料金</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="navright">
+        <a class="textlink" href="#login">ログイン</a>
+        <span style="opacity:.45">|</span>
+        <a class="textlink" href="#contact">お問い合わせ</a>
+        <a class="btn cta" href="#start">無料で始める
+          <span class="arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button class="btn hamburger" id="hamburger" type="button" aria-label="メニュー">☰</button>
+      </div>
+    </div>
+
+    <div class="mobileMenu" id="mobileMenu">
+      <a href="#product">製品</a>
+      <a href="#worries">お悩み</a>
+      <a href="#features">特長</a>
+      <a href="#usecases">活用シーン</a>
+      <a href="#results">導入実績</a>
+      <a href="#compare">選ばれる理由</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="product">
+      <div class="wrap">
+        <div class="kicker" role="note" aria-label="最新情報">
+          <span class="tag">最新</span>
+          <span>Smart パレットVer.1.2 リリース予定（2026/5/15）</span>
+        </div>
+
+        <h1 class="h1">
+          外壁リフォーム後の姿を、写真1枚で即提案。<br />
+          工務店・リフォーム会社のための外壁専用AI
+        </h1>
+
+        <p class="lead">
+          実在する建材データを使った、外壁専用AI。<br />
+          打ち合わせの場で「その場で決まる」提案を実現します。
+        </p>
+
+        <div class="ctaRow" id="start">
+          <a class="btn cta" href="#contact">無料ではじめる
+            <span class="arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+          <div class="note">※クレジットカード不要</div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="videoBox" aria-label="YouTubeデモ動画">
+          <div class="ratio">
+            <iframe
+              src="https://www.youtube.com/@As_3DCAD"
+              title="YouTubeデモ動画"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="worries">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>「困っている」声に、リフォームAIで応える</h2>
+          <p>外壁リフォーム提案で“よくある詰まり”を、写真起点で一気に解消します。</p>
+        </div>
+
+        <div class="worryGrid" aria-label="よくあるお悩み（4項目）">
+          <article class="worryCard">
+            <div class="worryHead">
+              <span class="worryTag">現場</span>
+              <h3>打ち合わせが進まない</h3>
+            </div>
+            <p>写真1枚から複数案を即生成。比較しながら、その場で意思決定まで進められます。</p>
+          </article>
+
+          <article class="worryCard">
+            <div class="worryHead">
+              <span class="worryTag">提案</span>
+              <h3>色・素材が決まらない</h3>
+            </div>
+            <p>色違い／素材違いを並べて提示。施主の「好み」が言語化されなくても整理できます。</p>
+          </article>
+
+          <article class="worryCard">
+            <div class="worryHead">
+              <span class="worryTag">精度</span>
+              <h3>AI画像が現実とズレる</h3>
+            </div>
+            <p>実在建材データ前提でシミュレーション。「イメージと仕上がりが違う」を減らします。</p>
+          </article>
+
+          <article class="worryCard">
+            <div class="worryHead">
+              <span class="worryTag">共有</span>
+              <h3>社内・施主への説明が大変</h3>
+            </div>
+            <p>比較提案の見せ方を整えた状態で共有。資料作成の手間を削減できます。</p>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:18px;">
+          <a class="btn cta" href="#features">できることを見る
+            <span class="arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section panel" id="features">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>リフォームAI｜特長</h2>
+          <p>汎用AIではできない、外壁専用のリフォームシミュレーション。実在する建材データをもとに、現実的な外観提案を実現します。</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="iconbox"><img src="特長1.png" alt="写真1枚から即提案"></div>
+            <h3>写真1枚から、<br/>外壁リフォーム案を即提示</h3>
+            <div class="divider"></div>
+            <p>
+              現地写真をアップロードするだけで、外壁の色・素材を変えたリフォーム後イメージを即生成。<br/>
+              図面がなくても提案できるため、初回打ち合わせや現調直後の提案スピードが大きく向上します。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="iconbox"><img src="特長2.png" alt="実在建材データ×外壁専用AI"></div>
+            <h3>実在する建材データを使った、<br/>外壁専用AI</h3>
+            <div class="divider"></div>
+            <p>
+              汎用的な画像生成AIではなく、住宅外壁に特化して設計されたAI。<br/>
+              実際の外壁材・色味を前提にシミュレーションするため、「イメージと仕上がりが違う」を防げます。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="iconbox"><img src="特長3.png" alt="比較提案でその場で決まる"></div>
+            <h3>施主が「選びやすい」<br/>比較提案がその場でできる</h3>
+            <div class="divider"></div>
+            <p>
+              色違い・素材違いの複数案を短時間で生成可能。<br/>
+              「どれがいいか」をその場で比較でき、打ち合わせの迷いを減らし、意思決定を早めます。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section panel" id="usecases">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>様々な状況に応じて活用</h2>
+          <p>現況写真を起点に、外壁仕様ごとの完成イメージを瞬時に生成・比較。営業・設計・施主説明まで一貫して使えます。</p>
+        </div>
+
+        <div class="usecasesLead">
+          <p>
+            リフォームAIは、現況写真から外壁の色・素材を変えた完成イメージを<strong>複数案</strong>生成し、Before / Afterで直感的に比較できます。<br>
+            モルタル・吹付・サイディングなど、外壁の種類を変えた提案にも強く、打ち合わせの「その場で決まる」を後押しします。
+          </p>
+        </div>
+
+        <div class="usecasesGrid" aria-label="外壁 Before/After 4種">
+          <article class="baCard" tabindex="0" aria-label="モルタルのBefore/After">
+            <div class="baMedia">
+              <img class="baImg baBefore" src="img/wall_mortar_before.png" alt="モルタル Before" loading="lazy">
+              <img class="baImg baAfter"  src="img/wall_mortar_after.png" alt="モルタル After" loading="lazy">
+              <div class="baBadge" aria-hidden="true">Before</div>
+            </div>
+            <div class="baCap">
+              <div class="baTitle">モルタル</div>
+              <div class="baDesc">落ち着いた質感で、左官仕上げならではの柔らかい印象。</div>
+            </div>
+          </article>
+
+          <article class="baCard" tabindex="0" aria-label="吹付のBefore/After">
+            <div class="baMedia">
+              <img class="baImg baBefore" src="img/wall_spray_before.png" alt="吹付 Before" loading="lazy">
+              <img class="baImg baAfter"  src="img/wall_spray_after.png" alt="吹付 After" loading="lazy">
+              <div class="baBadge" aria-hidden="true">Before</div>
+            </div>
+            <div class="baCap">
+              <div class="baTitle">吹付</div>
+              <div class="baDesc">表情とコストのバランスが良く、既存外観になじみやすい仕上がり。</div>
+            </div>
+          </article>
+
+          <article class="baCard" tabindex="0" aria-label="サイディングのBefore/After">
+            <div class="baMedia">
+              <img class="baImg baBefore" src="img/wall_siding_before.png" alt="サイディング Before" loading="lazy">
+              <img class="baImg baAfter"  src="img/wall_siding_after.png" alt="サイディング After" loading="lazy">
+              <div class="baBadge" aria-hidden="true">Before</div>
+            </div>
+            <div class="baCap">
+              <div class="baTitle">サイディング</div>
+              <div class="baDesc">張り方向や柄によって、外観の印象を明確にコントロール。</div>
+            </div>
+          </article>
+
+          <article class="baCard" tabindex="0" aria-label="金属サイディングのBefore/After">
+            <div class="baMedia">
+              <img class="baImg baBefore" src="img/wall_metal_before.png" alt="金属サイディング Before" loading="lazy">
+              <img class="baImg baAfter"  src="img/wall_metal_after.png" alt="金属サイディング After" loading="lazy">
+              <div class="baBadge" aria-hidden="true">Before</div>
+            </div>
+            <div class="baCap">
+              <div class="baTitle">金属サイディング</div>
+              <div class="baDesc">シャープで、現代的・都会的な外観を演出。</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>リフォームAI｜導入実績</h2>
+          <p>
+            リフォーム会社だけでなく、ハウスメーカーや地域工務店まで。<br/>
+            リフォームAIは、規模を問わず全国の住宅会社で導入されています。
+          </p>
+        </div>
+
+        <div class="logosWrap">
+          <div class="logosFrame" aria-label="導入企業ロゴ（プレースホルダー）">
+            <div class="logosMarquee">
+              <div class="logo">ロゴ1</div><div class="logo">ロゴ2</div><div class="logo">ロゴ3</div><div class="logo">ロゴ4</div><div class="logo">ロゴ5</div>
+              <div class="logo">ロゴ6</div><div class="logo">ロゴ7</div><div class="logo">ロゴ8</div><div class="logo">ロゴ9</div><div class="logo">ロゴ10</div>
+              <div class="logo">ロゴ1</div><div class="logo">ロゴ2</div><div class="logo">ロゴ3</div><div class="logo">ロゴ4</div><div class="logo">ロゴ5</div>
+              <div class="logo">ロゴ6</div><div class="logo">ロゴ7</div><div class="logo">ロゴ8</div><div class="logo">ロゴ9</div><div class="logo">ロゴ10</div>
+            </div>
+          </div>
+        </div>
+        <div class="logosHint">※掲載ロゴは一部抜粋</div>
+      </div>
+    </section>
+
+    <section class="section panel" id="compare">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>リフォームAIが選ばれる理由</h2>
+          <p>汎用AIではなく、リフォームAIが選ばれる理由</p>
+        </div>
+
+        <div class="compareGrid">
+          <div>
+            <div class="compareColTitle">リフォームAI</div>
+            <div class="compareCard">
+              <div class="pillTitle">
+                <div class="mark good">✓</div>
+                <div>
+                  <h4>提案に“最初から使える”機能</h4>
+                  <div class="sublead">外壁リフォーム提案に必要な要素を、後付けなしで。</div>
+                </div>
+              </div>
+
+              <ul class="bullets">
+                <li>実在する建材メーカー部材を収録<small>約6万点の外壁・素材データを標準搭載</small></li>
+                <li>住宅外壁に特化した専用AI<small>汎用画像生成ではなく、外壁提案前提で設計</small></li>
+                <li>提案テンプレート標準搭載<small>AIおすすめシーン／プロンプトテンプレート</small></li>
+                <li>シーン・環境別バリエーション生成<small>四季・時間帯（朝/昼/夕/夜）・天候（晴/曇/雨/雪）</small></li>
+                <li>ライブラリー管理機能<small>案件・施主ごとに画像を整理・再利用可能</small></li>
+                <li>施主専用ページ<small>比較提案をそのまま共有・説明できる</small></li>
+              </ul>
+            </div>
+          </div>
+
+          
+
+          <div>
+            <div class="compareColTitle">他社</div>
+            <div class="compareCard">
+              <div class="pillTitle">
+                <div class="mark bad">×</div>
+                <div>
+                  <h4>別途対応・非対応が多い項目</h4>
+                  <div class="sublead">画像が作れるだけでは、提案は決まりません。</div>
+                </div>
+              </div>
+
+              <ul class="bullets">
+                <li>実在建材データは非対応／限定的<small>色味・質感が実物と一致しないケースが多い</small></li>
+                <li>住宅外壁専用ではない<small>汎用プロンプト前提で、提案用途には調整が必要</small></li>
+                <li>提案テンプレートは個別作成が必要<small>毎回プロンプトを考える必要あり</small></li>
+                <li>環境バリエーションは限定的<small>四季・時間帯・天候の再現は手動調整</small></li>
+                <li>ライブラリー管理なし／弱い<small>案件管理・再利用がしづらい</small></li>
+                <li>施主向け共有機能なし<small>画像は別途資料化が必要</small></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:26px;">
+          <p style="margin:0;font-weight:900;">
+            
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section panel" id="pricing">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>料金プラン</h2>
+          <p>生成枚数に応じた、シンプルな月額制。</p>
+        </div>
+
+        <div class="pricingGrid" aria-label="料金プラン">
+          <article class="priceCard">
+            <div class="priceHead">
+              <div class="planName">Trial</div>
+              <div class="planCatch">まず試す</div>
+            </div>
+            <div class="planPrice">
+              <div class="yen">0<span class="unit">円</span></div>
+              <div class="per">／月</div>
+            </div>
+            <ul class="planList">
+              <li>初回のみ 5枚まで無料</li>
+              <li>メールアドレス登録で開始</li>
+              <li>法人利用</li>
+            </ul>
+            <div class="planCta">
+              <a class="btn cta" href="#contact">無料ではじめる
+                <span class="arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="priceCard">
+            <div class="priceHead">
+              
+<div class="planName">Starter</div>
+<div class="planCatch">小規模工務店・外装業者向け</div>
+</div>
+<div class="planPrice">
+  <div class="yen">5,000<span class="unit">円</span></div>
+  <div class="per">／月</div>
+</div>
+<ul class="planList">
+  <li>月 50枚まで生成</li>
+  <li>保存容量 3GB</li>
+  <li>外装業者に最適</li>
+</ul>
+
+            <div class="planCta">
+              <a class="btn cta" href="#contact">お問い合わせ
+                <span class="arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="priceCard recommend" aria-label="おすすめ：Standard">
+            <div class="badge">おすすめ</div>
+            <div class="priceHead">
+              
+<div class="planName">Standard</div>
+<div class="planCatch">通常営業に最適</div>
+</div>
+<div class="planPrice">
+  <div class="yen">10,000<span class="unit">円</span></div>
+  <div class="per">／月</div>
+</div>
+<ul class="planList">
+  <li>月 100枚まで生成</li>
+</ul>
+
+            <div class="planCta">
+              <a class="btn cta" href="#contact">お問い合わせ
+                <span class="arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="priceCard">
+            <div class="priceHead">
+              <div class="planName">Business</div>
+              <div class="planCatch">複数拠点・本格運用</div>
+            </div>
+            <div class="planPrice">
+              <div class="yen">30,000<span class="unit">円〜</span></div>
+              <div class="per">／月</div>
+            </div>
+            <ul class="planList">
+              <li>月 500枚〜 生成</li>
+              <li>保存容量 30GB〜</li>
+              <li>規模に応じて最適化</li>
+            </ul>
+            <div class="planCta">
+              <a class="btn" href="#contact">お問い合わせ</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="pricingNote"></div>
+      </div>
+    </section>
+
+    <section class="section panel" id="faq">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>FAQ</h2>
+          <p>※FAQの内容は、今後実際のFAQ内容をもとに一新予定です。</p>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="faq" id="faqList">
+            <article class="faq-card">
+              <button class="faq-header" type="button">
+                <h3 class="faq-q">リフォームAIは何ができるサービスですか？</h3>
+                <span class="faq-iconbtn" aria-hidden="true"><span class="faq-icon"></span></span>
+              </button>
+              <div class="faq-body">現地写真から外壁の色・素材変更イメージを生成し、複数案の比較まで一気に行える「外壁提案に特化したAI」です。打ち合わせの場で提案が進みます。</div>
+            </article>
+
+            <article class="faq-card">
+              <button class="faq-header" type="button">
+                <h3 class="faq-q">図面がなくても使えますか？</h3>
+                <span class="faq-iconbtn" aria-hidden="true"><span class="faq-icon"></span></span>
+              </button>
+              <div class="faq-body">使えます。現地写真1枚から提案を始められます（現調直後の提案に強いです）。</div>
+            </article>
+
+            <article class="faq-card">
+              <button class="faq-header" type="button">
+                <h3 class="faq-q">生成した画像は施主にそのまま見せられますか？</h3>
+                <span class="faq-iconbtn" aria-hidden="true"><span class="faq-icon"></span></span>
+              </button>
+              <div class="faq-body">はい。比較提案として見せやすい形で整理できます（最終的な確定は実建材・実施工条件で判断してください）。</div>
+            </article>
+
+            <article class="faq-card">
+              <button class="faq-header" type="button">
+                <h3 class="faq-q">料金はどのプランを選べばいいですか？</h3>
+                <span class="faq-iconbtn" aria-hidden="true"><span class="faq-icon"></span></span>
+              </button>
+              <div class="faq-body">迷ったらStandardがおすすめです。提案頻度が多い場合はBusinessをご相談ください。</div>
+            </article>
+
+            <article class="faq-card">
+              <button class="faq-header" type="button">
+                <h3 class="faq-q">対応エリアや利用条件はありますか？</h3>
+                <span class="faq-iconbtn" aria-hidden="true"><span class="faq-icon"></span></span>
+              </button>
+              <div class="faq-body">現在は法人利用を前提に提供しています。詳細はお問い合わせください。</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>お問い合わせ</h2>
+          <p>メールアドレスを登録いただくと、資料と最新情報をお送りします。</p>
+        </div>
+
+        <div style="max-width:720px;margin:0 auto;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:18px;padding:18px;box-shadow:var(--shadow);">
+          <form id="contactForm" onsubmit="event.preventDefault(); handleEmailSubmit();">
+            <div style="display:grid;gap:12px;">
+              <label style="font-weight:800;font-size:13px;text-align:left;">メールアドレス
+                <input id="email" type="email" required placeholder="name@example.com"
+                  style="width:100%;padding:12px 12px;border:1px solid rgba(0,0,0,.16);border-radius:12px;margin-top:6px;font-size:15px;" />
+              </label>
+
+              <button class="btn cta" type="submit" style="width:fit-content;">
+                メールアドレスを登録する
+                <span class="arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+<div id="formMsg" style="display:none;margin-top:4px;font-size:13px;color:#1f4f82;text-align:left;font-weight:800;"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© CPU Inc.</div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('open'));
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+    }
+
+    function handleEmailSubmit(){
+      const email = document.getElementById('email');
+      const msg = document.getElementById('formMsg');
+      if(!email || !msg) return;
+      msg.style.display = 'block';
+      msg.textContent = `登録しました：${email.value}`;
+    }
+  </script>
+
+  <script>
+    (function(){
+      const root = document.getElementById("faq");
+      if(!root) return;
+      const cards = Array.from(root.querySelectorAll(".faq-card"));
+      if(!cards.length) return;
+
+      function closeAll(){ cards.forEach(c => c.classList.remove("is-open")); }
+
+      cards.forEach(card => {
+        const btn = card.querySelector(".faq-header");
+        if(!btn) return;
+        btn.addEventListener("click", () => {
+          const isOpen = card.classList.contains("is-open");
+          closeAll();
+          if(!isOpen) card.classList.add("is-open");
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    // Usecases: Badge text (Before/After)
+    (function(){
+      const cards = document.querySelectorAll('.baCard');
+      if(!cards || !cards.length) return;
+
+      function setBadge(card, text){
+        const badge = card.querySelector('.baBadge');
+        if(badge) badge.textContent = text;
+      }
+      function sync(card){
+        setBadge(card, card.classList.contains('is-active') ? 'After' : 'Before');
+      }
+
+      cards.forEach(card => {
+        // initial
+        sync(card);
+
+        // hover (desktop)
+        card.addEventListener('mouseenter', () => setBadge(card, 'After'));
+        card.addEventListener('mouseleave', () => sync(card));
+
+        // focus (keyboard)
+        card.addEventListener('focusin', () => setBadge(card, 'After'));
+        card.addEventListener('focusout', () => sync(card));
+
+        // click / tap toggle (mobile)
+        card.addEventListener('click', () => {
+          card.classList.toggle('is-active');
+          sync(card);
+        });
+
+        // keyboard toggle
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('is-active');
+            sync(card);
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
